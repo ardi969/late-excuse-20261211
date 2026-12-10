@@ -55,4 +55,10 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line + "\n", "utf8");
 console.log(line);
-console.log(`${chars} characters, ${Buffer.byteLength(line, "utf8")} bytes`);
+// Report the headroom under the 120 gate as well as the counts:
+// the line was kept short on purpose, and a future edit that
+// quietly eats the margin should be visible in the run output.
+console.log(
+  `${chars} characters, ${Buffer.byteLength(line, "utf8")} bytes, ` +
+    `${120 - chars} under the gate`,
+);
